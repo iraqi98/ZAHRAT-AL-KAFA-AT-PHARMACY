@@ -206,8 +206,15 @@
   /* products */
   .product-card.search-hidden{ display:none; }
   .show-more-btn.hidden{ display:none; }
+  .no-results{
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+    text-align:center; padding: 40px 20px; margin-bottom: 30px;
+    background: var(--surface); border:1px dashed var(--border); border-radius:18px;
+  }
+  .no-results[hidden]{ display:none; }
+  .no-results p{ font-size:1.05rem; font-weight:600; color: var(--ink); }
   .product-grid.searching{
-    grid-template-columns: repeat(auto-fill, minmax(180px, 240px));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 240px));
     justify-content: center;
   }
   .cat-tabs{ display:flex; gap:10px; margin-bottom:30px; flex-wrap:wrap; }
@@ -229,9 +236,10 @@
     .hero h1{ font-size: 1.75rem; line-height:1.5; margin-bottom:10px; text-align:right; }
     .hero .lede{ text-align:right; }
     .product-grid{ grid-template-columns: 1fr 1fr; gap: 10px; }
+    .product-grid.searching{ grid-template-columns: 1fr 1fr; justify-content: stretch; }
     .product-body{ padding: 12px 12px 14px; gap:6px; }
-    .product-body h4{ font-size:0.82rem; }
-    .product-body .desc{ font-size:0.72rem; }
+    .product-body h4{ font-size:0.9rem; }
+    .product-body .desc{ font-size:0.82rem; }
     .price{ font-size:0.88rem; }
     .price small{ font-size:0.62rem; }
   }
@@ -270,7 +278,7 @@
   .price small{ font-size:0.7rem; font-weight:600; color:var(--ink-muted); }
   .price-wrap{ display:flex; flex-direction:column; gap:2px; }
   .price-unit{ font-size:11px; color:var(--ink-muted); font-weight:500; }
-  @media (max-width:620px){ .price-unit{ font-size:10px; } }
+  @media (max-width:620px){ .price-unit{ font-size:12px; } }
 
   /* offer banner */
   .offer{
@@ -500,12 +508,12 @@
     <div>
       <span class="eyebrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-        صيدلي مجاز على مدار الساعة
+        صيدلي مجاز يوميًا من 4 م حتى 12 ل
       </span>
       <h1 id="heroTitle">صحتك أمانة بين أيدينا</h1>
       <p class="lede">استشارة صيدلانية موثوقة، وتوصيل الأدوية والمكملات إلى باب بيتك — بطلب مباشر عبر واتساب.</p>
       <div class="ctas">
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.24c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.02.24-3.4-.7-2.87-1.14-4.72-4.05-4.86-4.24-.14-.19-1.16-1.55-1.16-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.03.64.5.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.3.29-.13.57.17.28.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.33 1.44.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.93.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
           احجز استشارة عبر واتساب
         </a>
@@ -554,7 +562,7 @@
     <div class="section-head">
       <span class="eyebrow">المنتجات</span>
       <h2>تسوّق أدويتك ومكملاتك</h2>
-      <p class="desc">الأسعار بالدينار العراقي. اضغط «اطلب عبر واتساب» على أي منتج ليصلك تأكيد فوري وموعد توصيل.</p>
+      <p class="desc">الأسعار بالدينار العراقي. أضف المنتجات للسلة ثم أرسل طلبك عبر واتساب.</p>
     </div>
 
     <div style="margin-bottom:16px;">
@@ -575,11 +583,19 @@
       <button type="button" class="cat-pill" data-cat="baby" onclick="filterCategory('baby', this)">عناية بالطفل</button>
     </div>
 
+    <div class="no-results" id="noResults" hidden>
+      <p>لم نجد هذا المنتج. اسألنا عبر واتساب وسنوفّره لك.</p>
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%20%D8%BA%D9%8A%D8%B1%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%A8%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Z"/></svg>
+        اسألنا عبر واتساب
+      </a>
+    </div>
+
     <div class="cat-block" data-cat="meds">
       <h3>أدوية عامة</h3>
       <div class="product-grid collapsed">
 
-        <div class="product-card">
+        <div class="product-card" data-search="ديوستار فالسارتان ضغط الدم">
           <div class="product-media">
             <img src="images/Diostar 160mg.jpg" alt="Diostar 160mg" loading="lazy">
           </div>
@@ -599,7 +615,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="ديوستار فالسارتان ضغط الدم">
           <div class="product-media">
             <img src="images/Diostar 80mg.jpg" alt="Diostar 80mg" loading="lazy">
           </div>
@@ -619,7 +635,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="جلوكوفاج كلوكوفاج ميتفورمين سكري سكر">
           <div class="product-media"><img src="images/Glucophage 1000mg.jpg" alt="Glucophage 1000mg" loading="lazy"></div>
           <div class="product-body">
             <h4>Glucophage 1000 mg</h4>
@@ -637,7 +653,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="جلوكوفاج كلوكوفاج ميتفورمين سكري سكر">
           <div class="product-media"><img src="images/Glucophage 850mg.jpg" alt="Glucophage 850mg" loading="lazy"></div>
           <div class="product-body">
             <h4>Glucophage 850 mg</h4>
@@ -655,7 +671,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="جلوكوفانس كلوكوفانس ميتفورمين غليبنكلاميد سكري سكر">
           <div class="product-media"><img src="images/Glucovance 500-2.5mg.jpg" alt="Glucovance 500/2.5mg" loading="lazy"></div>
           <div class="product-body">
             <h4>Glucovance 500/2.5 mg</h4>
@@ -673,7 +689,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="اوفلام ديكلوفيناك مسكن الم التهاب اكياس">
           <div class="product-media">
             <img src="images/Oflam.jpg" alt="Oflam" loading="lazy">
           </div>
@@ -693,7 +709,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="اونليفت مكمل تنحيف وزن رجيم">
           <div class="product-media"><img src="images/Onlefit.jpg" alt="Onlefit" loading="lazy"></div>
           <div class="product-body">
             <h4>Onlefit</h4>
@@ -711,7 +727,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="بنادول بانادول باراسيتامول مسكن صداع حرارة الم">
           <div class="product-media">
             <img src="images/Panadol advance.jpg" alt="Panadol Advance" loading="lazy">
           </div>
@@ -731,7 +747,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="بنادول بانادول اكسترا باراسيتامول كافيين مسكن صداع الم">
           <div class="product-media">
             <img src="images/Panadol extra.jpg" alt="Panadol Extra Advance" loading="lazy">
           </div>
@@ -751,7 +767,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="بنادول بانادول جوينت باراسيتامول مسكن مفاصل الم">
           <div class="product-media"><img src="images/Panadol joint.jpg" alt="Panadol Joint" loading="lazy"></div>
           <div class="product-body">
             <h4>Panadol Joint</h4>
@@ -769,7 +785,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="بنادول بانادول نايت باراسيتامول مسكن نوم الم">
           <div class="product-media"><img src="images/Panadol night.jpg" alt="Panadol Night" loading="lazy"></div>
           <div class="product-body">
             <h4>Panadol Night</h4>
@@ -787,7 +803,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="بنادول بانادول ساينس باراسيتامول جيوب انفية احتقان زكام">
           <div class="product-media"><img src="images/Panadol sinus.jpg" alt="Panadol Sinus" loading="lazy"></div>
           <div class="product-body">
             <h4>Panadol Sinus</h4>
@@ -805,7 +821,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="ريفت مكمل حيوية نشاط طاقة">
           <div class="product-media"><img src="images/Refit.jpg" alt="Refit" loading="lazy"></div>
           <div class="product-body">
             <h4>Refit</h4>
@@ -823,7 +839,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="ستربسلز حبوب مص حلق التهاب الحلق عسل ليمون">
           <div class="product-media">
             <img src="images/Strepsils honey&amp;lemon.jpg" alt="Strepsils Honey and Lemon" loading="lazy">
           </div>
@@ -843,7 +859,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="ستربسلز حبوب مص حلق التهاب الحلق برتقال فيتامين سي">
           <div class="product-media">
             <img src="images/Strepsils orange with vitamin c.jpg" alt="Strepsils Orange with Vitamin C" loading="lazy">
           </div>
@@ -863,7 +879,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="كاماغرا كاماجرا سيلدينافيل ضعف انتصاب">
           <div class="product-media">
             <img src="images/Kamagra 100mg.jpg" alt="Kamagra 100mg" loading="lazy">
           </div>
@@ -883,7 +899,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="كاماغرا كاماجرا سيلدينافيل ضعف انتصاب">
           <div class="product-media">
             <img src="images/Kamagra 50mg.jpg" alt="Kamagra 50mg" loading="lazy">
           </div>
@@ -903,7 +919,7 @@
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-search="ريدكس">
           <div class="product-media">
             <img src="images/Redex 5mg.jpg" alt="Redex 5mg" loading="lazy">
           </div>
@@ -931,7 +947,7 @@
       <h3>مكملات غذائية</h3>
       <div class="product-grid collapsed">
 
-        <div class="product-card">
+        <div class="product-card" data-search="كالسيوم فيتامين سي عظام مناعة">
           <div class="product-media"><img src="images/Calcium and vitamin c.jpg" alt="Calcium and Vitamin C" loading="lazy"></div>
           <div class="product-body">
             <h4>Calcium & Vitamin C</h4>
@@ -945,7 +961,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ديبيس ديباس فيتامين د نقط عظام مناعة">
           <div class="product-media"><img src="images/Dibase.jpg" alt="Dibase" loading="lazy"></div>
           <div class="product-body">
             <h4>Dibase</h4>
@@ -959,7 +975,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="دوبلهرز اكتيف فيتامينات معادن متعدد مناعة حيوية">
           <div class="product-media"><img src="images/Aktiv A-Z.jpg" alt="Doppelherz Aktiv A-Z" loading="lazy"></div>
           <div class="product-body">
             <h4>Doppelherz Aktiv A-Z Depot</h4>
@@ -973,7 +989,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="دوبلهرز اكتيف شايني فيتامينات شعر اظافر بشرة">
           <div class="product-media"><img src="images/Aktiv shiny.jpg" alt="Doppelherz Aktiv Shiny" loading="lazy"></div>
           <div class="product-body">
             <h4>Doppelherz Aktiv Shiny Hair</h4>
@@ -987,7 +1003,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="هيماتينيك حديد فوليك زنك فيتامين ب12 فقر الدم">
           <div class="product-media"><img src="images/Haematinic iron strong.jpg" alt="Haematinic Iron Strong" loading="lazy"></div>
           <div class="product-body">
             <h4>Haematinic Iron Strong</h4>
@@ -1001,7 +1017,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ميموريا شراب تركيز ذاكرة">
           <div class="product-media"><img src="images/Memoria syrup.jpg" alt="Memoria Syrup" loading="lazy"></div>
           <div class="product-body">
             <h4>Memoria Syrup</h4>
@@ -1015,7 +1031,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="نيوروروبين فيتامين ب اعصاب">
           <div class="product-media"><img src="images/Neurorubine-forte.jpg" alt="Neurorubine Forte" loading="lazy"></div>
           <div class="product-body">
             <h4>Neurorubine Forte</h4>
@@ -1029,7 +1045,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="اوستيوكير شراب كالسيوم فيتامين د عظام">
           <div class="product-media"><img src="images/Osteocare liquid.jpg" alt="Osteocare Liquid" loading="lazy"></div>
           <div class="product-body">
             <h4>Osteocare Liquid</h4>
@@ -1043,7 +1059,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="اوسترونغ مكمل عظام مفاصل">
           <div class="product-media"><img src="images/Ostrong.jpg" alt="OStrong" loading="lazy"></div>
           <div class="product-body">
             <h4>OStrong</h4>
@@ -1057,7 +1073,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="بانثوفيل فيتامين ب5 بشرة شعر">
           <div class="product-media"><img src="images/Panthophil.jpg" alt="Panthophil" loading="lazy"></div>
           <div class="product-body">
             <h4>Panthophil</h4>
@@ -1071,7 +1087,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيدرال حديد فوليك فقر الدم">
           <div class="product-media"><img src="images/SiderAL folic 30mg.jpg" alt="SiderAL Folic 30mg" loading="lazy"></div>
           <div class="product-body">
             <h4>SiderAL Folic 30mg</h4>
@@ -1085,7 +1101,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فيتاسيد فيتامين سي مناعة">
           <div class="product-media"><img src="images/Vitaced vitamin c.jpg" alt="Vitaced Vitamin C" loading="lazy"></div>
           <div class="product-body">
             <h4>Vitaced Vitamin C</h4>
@@ -1108,7 +1124,7 @@
       <h3>العناية والتجميل</h3>
       <div class="product-grid">
 
-        <div class="product-card">
+        <div class="product-card" data-search="ايفلين كريم يدين تفتيح ترطيب">
           <div class="product-media"><img src="images/Eveline whitening hand cream.jpg" alt="Eveline Whitening Hand Cream" loading="lazy"></div>
           <div class="product-body">
             <h4>Eveline Whitening Hand Cream</h4>
@@ -1122,7 +1138,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="مينوديل مينوكسيديل سبراي تساقط الشعر">
           <div class="product-media"><img src="images/Minodil X spray.jpg" alt="Minodil X Spray" loading="lazy"></div>
           <div class="product-body">
             <h4>Minodil X Spray</h4>
@@ -1136,7 +1152,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="مينوكسيديل شامبو تساقط الشعر">
           <div class="product-media">
             <img src="images/Minoxidil-Shampoo.jpg" alt="Minoxidil Plus 5% Shampoo" loading="lazy">
           </div>
@@ -1152,7 +1168,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيباميد مرطب شفاه بلسم جفاف تشقق">
           <div class="product-media"><img src="images/Sebamed lip defense for dry and chapped lips.jpg" alt="Sebamed Lip Defense" loading="lazy"></div>
           <div class="product-body">
             <h4>Sebamed Lip Defense</h4>
@@ -1166,7 +1182,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيباميد مرطب شفاه بلسم فراولة">
           <div class="product-media"><img src="images/Sebamed lip defense strawberry.jpg" alt="Sebamed Lip Defense Strawberry" loading="lazy"></div>
           <div class="product-body">
             <h4>Sebamed Lip Defense Strawberry</h4>
@@ -1180,7 +1196,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فازلين مرطب شفاه بلسم فراولة">
           <div class="product-media"><img src="images/Vasenia lip theraples strawberry.jpg" alt="Vaseline Lip Therapy Strawberry" loading="lazy"></div>
           <div class="product-body">
             <h4>Vaseline Lip Therapy Strawberry</h4>
@@ -1201,7 +1217,7 @@
     <div class="cat-block" data-cat="teeth">
       <h3>عناية بالأسنان</h3>
       <div class="product-grid">
-        <div class="product-card">
+        <div class="product-card" data-search="لاكالوت غسول فم لثة اسنان">
           <div class="product-media"><img src="images/Lacalut aktiv.jpg" alt="Lacalut Aktiv" loading="lazy"></div>
           <div class="product-body">
             <h4>Lacalut Aktiv</h4>
@@ -1215,7 +1231,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="لاكالوت غسول فم اسنان حساسة">
           <div class="product-media"><img src="images/Lacalut sensitive.jpg" alt="Lacalut Sensitive" loading="lazy"></div>
           <div class="product-body">
             <h4>Lacalut Sensitive</h4>
@@ -1229,7 +1245,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ليسترين غسول فم نعناع مطهر رائحة الفم">
           <div class="product-media"><img src="images/Listerine coolmint.jpg" alt="Listerine Coolmint" loading="lazy"></div>
           <div class="product-body">
             <h4>Listerine Coolmint</h4>
@@ -1243,7 +1259,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="بارودونتاكس معجون اسنان لثة نزيف">
           <div class="product-media"><img src="images/Parodintax.jpg" alt="Parodontax" loading="lazy"></div>
           <div class="product-body">
             <h4>Parodontax</h4>
@@ -1263,7 +1279,7 @@
     <div class="cat-block" data-cat="body">
       <h3>عناية بالجسم</h3>
       <div class="product-grid collapsed">
-        <div class="product-card">
+        <div class="product-card" data-search="بيبانثين بيبانتين كريم مرطب طفل">
           <div class="product-media"><img src="images/Bepanthen moisturizing cream.jpg" alt="Bepanthen Baby Cream" loading="lazy"></div>
           <div class="product-body">
             <h4>Bepanthen Moisturizing Cream</h4>
@@ -1277,7 +1293,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="هيمالايا جل استحمام شاور جسم">
           <div class="product-media"><img src="images/Himalaya refreshing body gel.jpg" alt="Himalaya Refreshing Body Gel" loading="lazy"></div>
           <div class="product-body">
             <h4>Himalaya Refreshing Body Gel</h4>
@@ -1291,7 +1307,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="جونسون كريم مرطب جسم">
           <div class="product-media"><img src="images/Johnson moisture soft cream.jpg" alt="Johnson's Moisture Soft Cream" loading="lazy"></div>
           <div class="product-body">
             <h4>Johnson's Moisture Soft Cream</h4>
@@ -1305,7 +1321,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="كيو في كريم مرطب بشرة جافة">
           <div class="product-media"><img src="images/Qv cream for dry skin.jpg" alt="QV Cream for Dry Skin" loading="lazy"></div>
           <div class="product-body">
             <h4>QV Cream for Dry Skin</h4>
@@ -1319,7 +1335,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ريكسونا مزيل عرق رجالي">
           <div class="product-media"><img src="images/Rexona for men.jpg" alt="Rexona for men" loading="lazy"></div>
           <div class="product-body">
             <h4>Rexona for men</h4>
@@ -1333,7 +1349,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ريكسونا مزيل عرق نسائي">
           <div class="product-media"><img src="images/Rexona for women.jpg" alt="Rexona for women" loading="lazy"></div>
           <div class="product-body">
             <h4>Rexona for women</h4>
@@ -1347,7 +1363,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سودوكريم كريم حفاض طفح التهاب اطفال">
           <div class="product-media"><img src="images/Sudocrem 400g.jpg" alt="Sudocrem 400g" loading="lazy"></div>
           <div class="product-body">
             <h4>Sudocrem 400g</h4>
@@ -1361,7 +1377,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سودوكريم كريم حفاض طفح التهاب اطفال">
           <div class="product-media"><img src="images/Sudocrem 60g.jpg" alt="Sudocrem 60g" loading="lazy"></div>
           <div class="product-body">
             <h4>Sudocrem 60g</h4>
@@ -1375,7 +1391,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فازلين لوشن مرطب جسم كاكاو">
           <div class="product-media"><img src="images/Vaseline cocoa lotion.jpg" alt="Vaseline Cocoa Radiant Lotion" loading="lazy"></div>
           <div class="product-body">
             <h4>Vaseline Cocoa Radiant Lotion</h4>
@@ -1389,7 +1405,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فازلين لوشن مرطب جسم">
           <div class="product-media"><img src="images/Vaseline lotion.jpg" alt="Vaseline Intensive Care Lotion" loading="lazy"></div>
           <div class="product-body">
             <h4>Vaseline Intensive Care Lotion</h4>
@@ -1403,7 +1419,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فازلين مرطب شفاه بلسم وردي">
           <div class="product-media"><img src="images/Vaseline rosy lips.jpg" alt="Vaseline Rosy Lips" loading="lazy"></div>
           <div class="product-body">
             <h4>Vaseline Rosy Lips</h4>
@@ -1417,7 +1433,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ديرمالايف مكمل بيوتين شعر اظافر بشرة">
           <div class="product-media"><img src="images/Dermalife.jpg" alt="Dermalife" loading="lazy"></div>
           <div class="product-body">
             <h4>Dermalife</h4>
@@ -1431,7 +1447,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="اشواغاندا اشواجندا مكمل عشبي توتر طاقة">
           <div class="product-media"><img src="images/Ashwagandha.jpg" alt="Ashwagandha" loading="lazy"></div>
           <div class="product-body">
             <h4>Ashwagandha</h4>
@@ -1445,7 +1461,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="مغنيسيوم مغنيزيوم جلايسينات عضلات نوم">
           <div class="product-media"><img src="images/Magnesium glycinate 400mg.jpg" alt="Magnesium Glycinate 400mg" loading="lazy"></div>
           <div class="product-body">
             <h4>Magnesium Glycinate 400mg</h4>
@@ -1466,7 +1482,7 @@
     <div class="cat-block" data-cat="boosters">
       <h3>مقويات</h3>
       <div class="product-grid">
-        <div class="product-card">
+        <div class="product-card" data-search="فيربلكس حديد فقر الدم">
           <div class="product-media"><img src="images/Ferplex.jpg" alt="Ferplex" loading="lazy"></div>
           <div class="product-body">
             <h4>Ferplex</h4>
@@ -1486,7 +1502,7 @@
     <div class="cat-block" data-cat="general">
       <h3>مواد عامة</h3>
       <div class="product-grid">
-        <div class="product-card">
+        <div class="product-card" data-search="اكيو تشيك اكوتشك جهاز قياس السكر سكري">
           <div class="product-media"><img src="images/Accu-chek.jpg" alt="Accu-chek" loading="lazy"></div>
           <div class="product-body">
             <h4>Accu-chek</h4>
@@ -1500,7 +1516,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="حلوى نعناع">
           <div class="product-media"><img src="images/Mint candy.jpg" alt="Mint Candy" loading="lazy"></div>
           <div class="product-body">
             <h4>Mint Candy</h4>
@@ -1514,7 +1530,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="كاريكس">
           <div class="product-media"><img src="images/Carex.jpg" alt="Carex" loading="lazy"></div>
           <div class="product-body">
             <h4>Carex</h4>
@@ -1534,7 +1550,7 @@
     <div class="cat-block" data-cat="skincare">
       <h3>العناية بالبشرة</h3>
       <div class="product-grid collapsed">
-        <div class="product-card">
+        <div class="product-card" data-search="انوا سيروم ازيليك هيالورونيك احمرار توحيد لون البشرة">
           <div class="product-media"><img src="images/Anua azelaic 10 + Hyaluron.jpg" alt="Anua Azelaic 10 + Hyaluron" loading="lazy"></div>
           <div class="product-body">
             <h4>Anua Azelaic 10 + Hyaluron Serum</h4>
@@ -1548,7 +1564,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="انوا غسول بشرة">
           <div class="product-media"><img src="images/Anua.jpg" alt="Anua Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>Anua Cleanser</h4>
@@ -1562,7 +1578,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="انوا تونر مهدئ احمرار بشرة حساسة">
           <div class="product-media"><img src="images/Anua heartleaf.jpg" alt="Anua Heartleaf Toner" loading="lazy"></div>
           <div class="product-body">
             <h4>Anua Heartleaf 77% Toner</h4>
@@ -1576,7 +1592,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="اكواسوفت كريم مرطب">
           <div class="product-media"><img src="images/Aquasoft cream.jpg" alt="Aquasoft Cream" loading="lazy"></div>
           <div class="product-body">
             <h4>Aquasoft Cream</h4>
@@ -1590,7 +1606,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="اكواسوفت كريم مرطب بشرة جافة">
           <div class="product-media"><img src="images/Aquasoft max intensive cream.jpg" alt="Aquasoft Max Intensive Cream" loading="lazy"></div>
           <div class="product-body">
             <h4>Aquasoft Max Intensive Cream</h4>
@@ -1604,7 +1620,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="اكواسوفت صابون">
           <div class="product-media"><img src="images/Aquasoft soap.jpg" alt="Aquasoft Soap" loading="lazy"></div>
           <div class="product-body">
             <h4>Aquasoft Soap</h4>
@@ -1618,7 +1634,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيرافي سيرافيه غسول حب الشباب بشرة دهنية">
           <div class="product-media"><img src="images/CeraVe acne control cleanser.jpg" alt="CeraVe Acne Control Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>CeraVe Acne Control Cleanser</h4>
@@ -1632,7 +1648,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيرافي سيرافيه غسول رغوي بشرة دهنية مختلطة">
           <div class="product-media"><img src="images/CeraVe foaming facial cleanser.jpg" alt="CeraVe Foaming Facial Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>CeraVe Foaming Facial Cleanser</h4>
@@ -1646,7 +1662,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيرافي سيرافيه غسول مرطب بشرة جافة حساسة">
           <div class="product-media"><img src="images/CeraVe hydrating facial cleanser.jpg" alt="CeraVe Hydrating Facial Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>CeraVe Hydrating Facial Cleanser</h4>
@@ -1660,7 +1676,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيتافيل غسول يومي">
           <div class="product-media"><img src="images/Cetaphil daily facial cleanser.jpg" alt="Cetaphil Daily Facial Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>Cetaphil Daily Facial Cleanser</h4>
@@ -1674,7 +1690,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيتافيل غسول بشرة دهنية">
           <div class="product-media"><img src="images/Cetaphil oily skin cleanser.jpg" alt="Cetaphil Oily Skin Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>Cetaphil Oily Skin Cleanser</h4>
@@ -1688,7 +1704,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="كلين اند كلير غسول جل">
           <div class="product-media"><img src="images/Clean&amp;clear refreshing gel cleanser.jpg" alt="Clean and Clear Refreshing Gel Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>Clean &amp; Clear Refreshing Gel Cleanser</h4>
@@ -1702,7 +1718,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيروم كولاجين نضارة">
           <div class="product-media"><img src="images/Collagen serum.jpg" alt="Collagen Serum" loading="lazy"></div>
           <div class="product-body">
             <h4>Collagen Serum</h4>
@@ -1716,7 +1732,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ديرما رولر اداة بشرة">
           <div class="product-media"><img src="images/Derma roller.jpg" alt="Derma Roller" loading="lazy"></div>
           <div class="product-body">
             <h4>Derma Roller</h4>
@@ -1730,7 +1746,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فير اند لفلي كريم تفتيح فيتامينات">
           <div class="product-media"><img src="images/Fair&amp;lovely advanced multi vitamin.jpg" alt="Fair and Lovely Advanced Multi Vitamin" loading="lazy"></div>
           <div class="product-body">
             <h4>Fair &amp; Lovely Advanced Multi Vitamin</h4>
@@ -1744,7 +1760,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="لاروش بوزيه انثيليوس واقي شمس">
           <div class="product-media"><img src="images/La roche-posay sunscreen.jpg" alt="La Roche-Posay Sunscreen" loading="lazy"></div>
           <div class="product-body">
             <h4>La Roche-Posay Anthelios Sunscreen</h4>
@@ -1758,7 +1774,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="لاروش بوزيه غسول مرطب بشرة حساسة">
           <div class="product-media"><img src="images/La roche-posay hydrating gentle cleanser.jpg" alt="La Roche-Posay Hydrating Gentle Cleanser" loading="lazy"></div>
           <div class="product-body">
             <h4>La Roche-Posay Hydrating Gentle Cleanser</h4>
@@ -1772,7 +1788,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيباميد غسول رغوة بشرة حساسة">
           <div class="product-media"><img src="images/Sebamed antibacterial cleansing foam.jpg" alt="Sebamed Antibacterial Cleansing Foam" loading="lazy"></div>
           <div class="product-body">
             <h4>Sebamed Antibacterial Cleansing Foam</h4>
@@ -1786,7 +1802,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سيكرت وايت واقي شمس تفتيح">
           <div class="product-media"><img src="images/Secret whiting sunblock cream 60spf.jpg" alt="Secret White Sunblock Cream SPF60" loading="lazy"></div>
           <div class="product-body">
             <h4>Secret White Sunblock Cream SPF60</h4>
@@ -1800,7 +1816,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سمبل سيمبل غسول مرطب بشرة حساسة">
           <div class="product-media"><img src="images/Simple moisturizing facial wash.jpg" alt="Simple Moisturizing Facial Wash" loading="lazy"></div>
           <div class="product-body">
             <h4>Simple Moisturizing Facial Wash</h4>
@@ -1814,7 +1830,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="سمبل سيمبل غسول جل بشرة دهنية">
           <div class="product-media"><img src="images/Simple purifying gel wash.jpg" alt="Simple Purifying Gel Wash" loading="lazy"></div>
           <div class="product-body">
             <h4>Simple Purifying Gel Wash</h4>
@@ -1828,7 +1844,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="صن بلوك واقي شمس جل">
           <div class="product-media"><img src="images/Sun block gel 60spf.jpg" alt="Sun Block Gel SPF60" loading="lazy"></div>
           <div class="product-body">
             <h4>Sun Block Gel SPF60</h4>
@@ -1842,7 +1858,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="تين ديرم حب الشباب">
           <div class="product-media"><img src="images/Teen derm.jpg" alt="Teen Derm" loading="lazy"></div>
           <div class="product-body">
             <h4>Teen Derm</h4>
@@ -1856,7 +1872,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ذا اورديناري اورديناري مقشر تقشير">
           <div class="product-media"><img src="images/The ordinary AHA30-BHA peeling solution.jpg" alt="The Ordinary AHA 30% + BHA 2% Peeling Solution" loading="lazy"></div>
           <div class="product-body">
             <h4>The Ordinary AHA 30% + BHA 2% Peeling Solution</h4>
@@ -1870,7 +1886,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ذا اورديناري اورديناري تونر جليكوليك تفتيح">
           <div class="product-media"><img src="images/The ordinary glycolic acid toning solution.jpg" alt="The Ordinary Glycolic Acid 7% Toning Solution" loading="lazy"></div>
           <div class="product-body">
             <h4>The Ordinary Glycolic Acid 7% Toning Solution</h4>
@@ -1884,7 +1900,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="ذا اورديناري اورديناري سيروم هيالورونيك ترطيب">
           <div class="product-media"><img src="images/The ordinary hyaluronic acid B5.jpg" alt="The Ordinary Hyaluronic Acid 2% + B5" loading="lazy"></div>
           <div class="product-body">
             <h4>The Ordinary Hyaluronic Acid 2% + B5</h4>
@@ -1898,7 +1914,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فيتامين ي كريم مرطب">
           <div class="product-media"><img src="images/Vitamin E skin care cream.jpg" alt="Vitamin E Skin Care Cream" loading="lazy"></div>
           <div class="product-body">
             <h4>Vitamin E Skin Care Cream</h4>
@@ -1919,7 +1935,7 @@
     <div class="cat-block" data-cat="baby">
       <h3>عناية بالطفل</h3>
       <div class="product-grid collapsed">
-        <div class="product-card">
+        <div class="product-card" data-search="ايلين رضاعة ببرونة قنينة طفل">
           <div class="product-media"><img src="images/Aillin baby bottle.jpg" alt="Aillin Baby Bottle" loading="lazy"></div>
           <div class="product-body">
             <h4>Aillin Baby Bottle</h4>
@@ -1933,7 +1949,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="بيبانثين بيبانتين مرهم حفاض طفح طفل">
           <div class="product-media"><img src="images/Bepanthen protective baby ointment.jpg" alt="Bepanthen Baby Ointment" loading="lazy"></div>
           <div class="product-body">
             <h4>Bepanthen Protective Baby Ointment</h4>
@@ -1947,7 +1963,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="نونو شامبو اطفال">
           <div class="product-media"><img src="images/Nunu shampoo 300ml.jpg" alt="Nunu Baby Shampoo 300ml" loading="lazy"></div>
           <div class="product-body">
             <h4>Nunu Baby Shampoo 300ml</h4>
@@ -1961,7 +1977,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="نونو شامبو اطفال">
           <div class="product-media"><img src="images/Nunu shampoo 800ml.jpg" alt="Nunu Baby Shampoo 800ml" loading="lazy"></div>
           <div class="product-body">
             <h4>Nunu Baby Shampoo 800ml</h4>
@@ -1975,7 +1991,7 @@
             </div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-search="فارماسيريس واقي شمس بشرة حساسة">
           <div class="product-media"><img src="images/Pharmaceris sunscreen 50spf.jpg" alt="Pharmaceris Sunscreen SPF50" loading="lazy"></div>
           <div class="product-body">
             <h4>Pharmaceris Sunscreen SPF50</h4>
@@ -2049,7 +2065,7 @@
             </table>
           </div>
         </div>
-        <a class="btn btn-primary" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1">
+        <a class="btn btn-primary" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.24c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.02.24-3.4-.7-2.87-1.14-4.72-4.05-4.86-4.24-.14-.19-1.16-1.55-1.16-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.03.64.5.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.3.29-.13.57.17.28.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.33 1.44.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.93.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
           راسلنا الآن
         </a>
@@ -2089,7 +2105,7 @@
         </svg>
       </a>
       <a href="https://www.instagram.com/zahrat.alkafaat?igsi=MXVnc3gzaHBlanJ1bw==" target="_blank" rel="noopener" aria-label="انستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
-      <a href="https://wa.me/9647761355335" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Z"/></svg></a>
+      <a href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Z"/></svg></a>
     </div>
   </div>
 </footer>
@@ -2180,7 +2196,7 @@
   var heroPhrases = [
     "صحتك أمانة بين أيدينا",
     "دواؤك يصل لباب بيتك بثقة",
-    "استشارة صيدلانية موثوقة على مدار الساعة",
+    "استشارة صيدلانية موثوقة كل يوم",
     "رعاية صحية بلمسة إنسانية",
     "جودة وأصالة في كل منتج",
     "صيدليتك القريبة منك أينما كنت",
@@ -2211,6 +2227,15 @@
       btn.classList.remove("hidden");
       btn.textContent = "عرض المزيد";
     });
+    document.getElementById("noResults").hidden = true;
+  }
+
+  function normalizeSearch(text){
+    return text.toLowerCase()
+      .replace(/[ً-ْـ]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي");
   }
 
   function filterCategory(cat, btnEl){
@@ -2234,7 +2259,7 @@
   }
 
   function searchProducts(query){
-    query = query.trim().toLowerCase();
+    query = normalizeSearch(query.trim());
     var cards = document.querySelectorAll(".product-card");
     var grids = document.querySelectorAll(".product-grid");
     if(query === ""){
@@ -2255,20 +2280,22 @@
     document.querySelectorAll(".cat-block").forEach(function(block){ block.classList.remove("is-hidden"); });
     document.querySelectorAll(".cat-pill").forEach(function(p){ p.classList.remove("active"); });
     var anyVisibleInBlock = {};
+    var anyMatch = false;
     cards.forEach(function(card){
-      var name = card.querySelector("h4") ? card.querySelector("h4").textContent.toLowerCase() : "";
-      var match = name.indexOf(query) !== -1;
+      var name = normalizeSearch((card.querySelector("h4") || {}).textContent || "");
+      var keywords = normalizeSearch(card.dataset.search || "");
+      var match = name.indexOf(query) !== -1 || keywords.indexOf(query) !== -1;
       card.classList.toggle("search-hidden", !match);
-      var block = card.closest(".cat-block");
-      if(block){
-        var key = block.getAttribute("data-cat");
-        if(match) anyVisibleInBlock[key] = true;
+      if(match){
+        anyMatch = true;
+        anyVisibleInBlock[card.closest(".cat-block").getAttribute("data-cat")] = true;
       }
     });
     document.querySelectorAll(".cat-block").forEach(function(block){
       var key = block.getAttribute("data-cat");
       block.classList.toggle("is-hidden", !anyVisibleInBlock[key]);
     });
+    document.getElementById("noResults").hidden = anyMatch;
   }
 
   function changeQty(id, delta){
