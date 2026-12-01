@@ -21,18 +21,18 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <style>
   :root{
-    --bg: #FBFBF6;
+    --bg: #F7F9FB;
     --surface: #FFFFFF;
-    --surface-alt: #EAF4ED;
-    --ink: #142720;
-    --ink-muted: #55685D;
+    --surface-alt: #EDF4FA;
+    --ink: #13202B;
+    --ink-muted: #556676;
     --accent: #1d7ab5;
     --accent-strong: #155e8a;
     --accent-soft: #e3f0f9;
-    --border: #DCE7DF;
+    --border: #DDE6EE;
     --gold: #AD8A34;
     --whatsapp-green: #25D366;
-    --shadow: 0 18px 40px -22px rgba(20,39,32,0.35);
+    --shadow: 0 18px 40px -22px rgba(19,32,43,0.35);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
@@ -110,6 +110,8 @@
   nav.links a:hover{ color: var(--accent); }
   nav.links a:focus-visible, .btn:focus-visible, a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
+  .nav-actions{ display:flex; align-items:center; gap:12px; }
+
   .nav-toggle{
     display:none; align-items:center; justify-content:center;
     width:42px; height:42px; border-radius:12px; flex:none;
@@ -148,14 +150,11 @@
     background: var(--surface-alt); color: var(--accent-strong);
     border-color: var(--border);
   }
-  .btn-outline{
-    background: transparent; color: var(--accent-strong);
-    border-color: var(--accent-strong);
-  }
   .btn-sm{ padding: 9px 16px; font-size:0.85rem; }
 
   /* ---------- hero ---------- */
   .hero{
+    padding: 0;
     position: relative;
     overflow: hidden;
     background: var(--surface-alt);
@@ -168,10 +167,14 @@
   .eyebrow{
     display:inline-flex; align-items:center; gap:8px;
     font-size:0.8rem; font-weight:700; letter-spacing:.04em;
-    color: var(--accent); background: var(--accent-soft);
+    color: var(--accent-strong); background: var(--accent-soft);
     padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
   }
   .hero h1{ font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height:1.28; color: var(--ink); }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
   #heroTitle{ transition: opacity .4s ease; }
   #heroTitle.fade{ opacity: 0; }
   .hero .lede{ margin-top:14px; font-size:1.08rem; color: var(--ink-muted); max-width: 46ch; }
@@ -181,6 +184,9 @@
   section{ padding: 76px 0; }
   .section-head{ max-width: 640px; margin-bottom: 44px; }
   .section-head .eyebrow{ margin-bottom: 14px; }
+  .eyebrow svg{ width:14px; height:14px; }
+  .section-alt{ background: var(--surface-alt); border-top:1px solid var(--border); }
+  #products{ border-bottom:1px solid var(--border); }
   .section-head h2{ font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
   .section-head .desc{ margin-top:12px; color: var(--ink-muted); font-size:1rem; }
 
@@ -204,6 +210,12 @@
   .service-card p{ color: var(--ink-muted); font-size:0.92rem; }
 
   /* products */
+  .search-box{ margin-bottom:16px; }
+  .search-box input{ -webkit-appearance:none; appearance:none; }
+  .search-box input{
+    width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--border);
+    font-family:inherit; font-size:15px; background:var(--surface); color:inherit;
+  }
   .product-card.search-hidden{ display:none; }
   .show-more-btn.hidden{ display:none; }
   .no-results{
@@ -222,7 +234,7 @@
     padding: 9px 18px; border-radius:999px; font-size:0.88rem; font-weight:700;
     background: var(--surface); border:1px solid var(--border); color: var(--ink-muted);
   }
-  .cat-pill.active{ background: var(--accent-strong); color:#EFFBF4; border-color:var(--accent-strong); }
+  .cat-pill.active{ background: var(--accent-strong); color: var(--surface); border-color:var(--accent-strong); }
 
   .cat-block{ margin-bottom: 46px; }
   .cat-block.is-hidden{ display:none; }
@@ -245,7 +257,7 @@
   }
 
   .product-grid.collapsed .product-card:nth-child(n+5){ display:none; }
-  .show-more-btn{ display:block; margin:14px auto 0; padding:10px 24px; border-radius:999px; border:1px solid var(--accent-strong, #2f6b4f); background:transparent; color:var(--accent-strong, #2f6b4f); font-family:inherit; cursor:pointer; }
+  .show-more-btn{ display:block; margin:14px auto 0; padding:10px 24px; border-radius:999px; border:1px solid var(--accent-strong); background:transparent; color:var(--accent-strong); font-family:inherit; cursor:pointer; }
 
   .product-card{
     display:flex; flex-direction:column;
@@ -263,13 +275,7 @@
     background:#ffffff; overflow:hidden; padding:14px;
     position:relative;
   }
-  .product-media svg{ width:56%; height:56%; color: var(--accent); opacity:.85; }
   .product-media img{ width:100%; height:100%; object-fit:contain; }
-  .product-media .badge{
-    position:absolute; top:12px; inset-inline-start:12px;
-    background: var(--gold); color:#1A1400; font-size:0.72rem; font-weight:800;
-    padding:4px 10px; border-radius:999px;
-  }
   .product-body{ padding: 14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
   .product-body h4{ font-size:1rem; color:var(--ink); font-family:"IBM Plex Sans Arabic"; font-weight:700; }
   .product-body .desc{ font-size:0.85rem; color: var(--ink-muted); flex:1; }
@@ -279,15 +285,6 @@
   .price-wrap{ display:flex; flex-direction:column; gap:2px; }
   .price-unit{ font-size:11px; color:var(--ink-muted); font-weight:500; }
   @media (max-width:620px){ .price-unit{ font-size:12px; } }
-
-  /* offer banner */
-  .offer{
-    background: var(--accent-strong); border-radius: 24px; color:#EFFBF4;
-    padding: 40px; display:flex; align-items:center; justify-content:space-between;
-    gap: 24px; flex-wrap:wrap;
-  }
-  .offer h3{ color:#EFFBF4; font-size:1.4rem; }
-  .offer p{ color: #C9E3D4; margin-top:8px; max-width:52ch; }
 
   /* testimonials */
   .testi-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; }
@@ -312,6 +309,7 @@
   .info-row .ic svg{ width:20px; height:20px; }
   .info-row h4{ font-size:0.95rem; color:var(--ink); font-family:"IBM Plex Sans Arabic"; font-weight:700; }
   .info-row p{ font-size:0.88rem; color: var(--ink-muted); margin-top:3px; }
+  .info-list .btn{ align-self:flex-start; }
 
   .hours-table{ width:100%; border-collapse:collapse; font-size:0.88rem; }
   .hours-table td{ padding:7px 0; border-bottom:1px dashed var(--border); }
@@ -321,7 +319,9 @@
     background: var(--surface-alt); border:1px solid var(--border); border-radius:18px;
     padding: 28px; display:flex; flex-direction:column; gap:18px; justify-content:center;
   }
-  .map-card svg{ width:100%; height:180px; color: var(--accent); }
+  .map-card iframe{ border:0; border-radius: inherit; display:block; }
+  .map-card h4{ font-size:1rem; color:var(--ink); font-family:"IBM Plex Sans Arabic"; font-weight:700; }
+  .map-card p{ font-size:0.85rem; color:var(--ink-muted); margin-top:6px; }
 
   /* footer */
   footer{ border-top:1px solid var(--border); padding: 40px 0 28px; }
@@ -329,21 +329,17 @@
   .foot-brand{ display:flex; align-items:center; gap:9px; }
   .foot-brand .mark{ width:26px; height:26px; object-fit: contain; border-radius: 8px; }
   .foot-social{ display:flex; gap:12px; }
-  .foot-social a{ width:36px; height:36px; border-radius:50%; background:var(--surface-alt); display:flex; align-items:center; justify-content:center; border:1px solid var(--border); }
-  .foot-social svg{ width:17px; height:17px; color:var(--accent-strong); }
+  .foot-social a{ width:44px; height:44px; border-radius:50%; background:var(--surface-alt); display:flex; align-items:center; justify-content:center; border:1px solid var(--border); }
+  .foot-social svg{ width:19px; height:19px; color:var(--accent-strong); }
   .foot-social a[aria-label="واتساب"] svg{ color: var(--whatsapp-green); }
 
-  @media (prefers-reduced-motion: reduce){
-    .btn{ transition:none; }
-  }
-
   /* ---------- cart ---------- */
-  .cart-btn{
+  .icon-btn{
     position:relative; display:flex; align-items:center; justify-content:center;
     width:44px; height:44px; border-radius:50%; background:var(--surface-alt);
     border:1px solid var(--border); color:var(--accent-strong); cursor:pointer; flex:none;
   }
-  .cart-btn svg{ width:20px; height:20px; }
+  .icon-btn svg{ width:20px; height:20px; }
   .cart-count{
     position:absolute; top:-6px; left:-6px;
     min-width:20px; height:20px; padding:0 5px; border-radius:999px;
@@ -352,9 +348,11 @@
     font-variant-numeric: tabular-nums;
   }
   .cart-count[data-empty="true"]{ display:none; }
+  .cart-count.bump{ animation: cart-bump .35s ease; }
+  @keyframes cart-bump{ 40%{ transform: scale(1.35); } }
 
   .add-cart-btn{ background: var(--accent-soft); color: var(--accent-strong); border-color: var(--border); }
-  .add-cart-btn.added{ background: var(--accent); color:#08170F; border-color: var(--accent); }
+  .add-cart-btn.added{ background: var(--accent-strong); color: var(--surface); border-color: var(--accent-strong); }
   .product-card .add-cart-btn{
     width:100%;
     display:flex; align-items:center; justify-content:center; gap:6px;
@@ -367,7 +365,7 @@
   .product-card .add-cart-btn svg{ width:16px; height:16px; flex:none; }
 
   .cart-overlay{
-    position: fixed; inset:0; background: rgba(10,20,15,0.45);
+    position: fixed; inset:0; background: rgba(10,18,26,0.45);
     opacity:0; pointer-events:none; transition: opacity .2s ease; z-index: 90;
   }
   .cart-overlay.open{ opacity:1; pointer-events:auto; }
@@ -388,8 +386,9 @@
   .cart-close{
     width:34px; height:34px; border-radius:50%; border:1px solid var(--border);
     background:var(--surface-alt); display:flex; align-items:center; justify-content:center; cursor:pointer;
-    color: var(--ink-muted);
+    color: var(--ink-muted); position:relative;
   }
+  .cart-close::after{ content:""; position:absolute; inset:-6px; }
   .cart-close svg{ width:16px; height:16px; }
 
   .cart-items{ flex:1; overflow-y:auto; padding: 12px 22px; display:flex; flex-direction:column; gap:14px; }
@@ -400,19 +399,23 @@
   .cart-item .ci-body{ flex:1; min-width:0; }
   .cart-item h4{ font-size:0.92rem; color:var(--ink); font-family:"IBM Plex Sans Arabic"; font-weight:700; }
   .cart-item .ci-price{ font-size:0.82rem; color: var(--ink-muted); margin-top:2px; font-variant-numeric: tabular-nums; }
-  .qty-stepper{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .qty-stepper{ display:flex; align-items:center; gap:14px; margin-top:12px; }
   .qty-stepper button{
-    width:26px; height:26px; border-radius:50%; border:1px solid var(--border);
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--border);
     background: var(--surface-alt); color: var(--accent-strong); font-weight:800; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; font-size:1rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem; line-height:1;
+    position:relative;
   }
+  .qty-stepper button::after{ content:""; position:absolute; inset:-7px; }
   .qty-stepper span{ min-width:18px; text-align:center; font-weight:700; font-variant-numeric: tabular-nums; }
   .ci-remove{
     background:none; border:none; color: var(--ink-muted); cursor:pointer;
-    padding:4px; border-radius:6px; flex:none;
+    padding:4px; border-radius:6px; flex:none; position:relative;
   }
+  .ci-remove::after{ content:""; position:absolute; inset:-10px; }
   .ci-remove svg{ width:16px; height:16px; }
   .ci-remove:hover{ color:#C0392B; }
+  .ci-side{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
   .ci-subtotal{ font-weight:800; color: var(--accent-strong); font-size:0.88rem; white-space:nowrap; font-variant-numeric: tabular-nums; }
 
   .cart-foot{ border-top:1px solid var(--border); padding: 18px 22px 22px; display:flex; flex-direction:column; gap:14px; }
@@ -423,14 +426,15 @@
   .cart-note{ font-size:0.78rem; color: var(--ink-muted); text-align:center; }
 
   @media (prefers-reduced-motion: reduce){
-    .cart-drawer, .cart-overlay{ transition:none; }
+    .btn, .product-card, .cart-drawer, .cart-overlay, #heroTitle{ transition:none; }
+    .product-card:hover, .btn:hover{ transform:none; }
+    .cart-count.bump{ animation:none; }
   }
 
   /* ---------- mobile refinements ---------- */
   @media (max-width: 768px){
     section{ padding: 52px 0; }
     .hero .row{ padding: 32px 0; }
-    .offer{ padding: 28px; }
     .contact-wrap{ gap: 28px; }
 
     .cat-tabs{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
@@ -447,9 +451,6 @@
 
     .cat-tabs{ gap:8px; }
     .cat-pill{ padding: 8px 14px; font-size:0.82rem; }
-
-    .offer{ flex-direction:column; align-items:stretch; text-align:center; }
-    .offer .btn{ width:100%; justify-content:center; }
 
     .foot-row{ flex-direction:column; align-items:flex-start; gap:16px; }
     .foot-social{ align-self:flex-start; }
@@ -476,12 +477,12 @@
         <a href="#reviews">آراء العملاء</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <button class="cart-btn" onclick="openCart()" aria-label="عرض السلة">
+      <div class="nav-actions">
+        <button class="icon-btn" id="cartBtn" onclick="openCart()" aria-label="عرض السلة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/><circle cx="9.5" cy="21" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.5" cy="21" r="1.4" fill="currentColor" stroke="none"/></svg>
           <span class="cart-count" id="cartCount" data-empty="true">0</span>
         </button>
-        <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الداكن" style="width:40px; height:40px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+        <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الداكن">
           <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/>
           </svg>
@@ -503,14 +504,14 @@
 
 <main>
 <!-- ===== hero ===== -->
-<section class="hero" id="home" style="padding:0;">
+<section class="hero" id="home">
   <div class="container row">
     <div>
       <span class="eyebrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
         صيدلي مجاز يوميًا من 4 م حتى 12 ل
       </span>
-      <h1 id="heroTitle">صحتك أمانة بين أيدينا</h1>
+      <h1><span class="sr-only">صحتك أمانة بين أيدينا</span><span id="heroTitle" aria-hidden="true">صحتك أمانة بين أيدينا</span></h1>
       <p class="lede">استشارة صيدلانية موثوقة، وتوصيل الأدوية والمكملات إلى باب بيتك — بطلب مباشر عبر واتساب.</p>
       <div class="ctas">
         <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA">
@@ -557,7 +558,7 @@
 </section>
 
 <!-- ===== products ===== -->
-<section id="products" style="background:var(--surface-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+<section id="products" class="section-alt">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">المنتجات</span>
@@ -565,9 +566,8 @@
       <p class="desc">الأسعار بالدينار العراقي. أضف المنتجات للسلة ثم أرسل طلبك عبر واتساب.</p>
     </div>
 
-    <div style="margin-bottom:16px;">
-      <input type="text" id="productSearch" placeholder="ابحث عن منتج بالاسم..." oninput="searchProducts(this.value)"
-        style="width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--border); font-family:inherit; font-size:15px; background:var(--surface); color:inherit;">
+    <div class="search-box">
+      <input type="search" id="productSearch" aria-label="ابحث عن منتج" placeholder="ابحث عن منتج بالاسم..." oninput="searchProducts(this.value)">
     </div>
 
     <div class="cat-tabs">
@@ -925,7 +925,7 @@
           </div>
           <div class="product-body">
             <h4>Redex 5mg</h4>
-            <p class="desc" style="flex:1"></p>
+            <p class="desc"></p>
             <div class="product-foot">
               <div class="price-wrap">
                 <span class="price">35,000<small> د.ع</small></span>
@@ -953,7 +953,9 @@
             <h4>Calcium & Vitamin C</h4>
             <p class="desc">مكمل كالسيوم وفيتامين سي لدعم صحة العظام والمناعة.</p>
             <div class="product-foot">
-              <span class="price">2,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">2,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p66','Calcium and Vitamin C',2000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -967,7 +969,9 @@
             <h4>Dibase</h4>
             <p class="desc">نقط فيتامين D3 لدعم صحة العظام والمناعة.</p>
             <div class="product-foot">
-              <span class="price">6,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">6,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p36','Dibase',6000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -981,7 +985,9 @@
             <h4>Doppelherz Aktiv A-Z Depot</h4>
             <p class="desc">فيتامينات ومعادن شاملة يوميًا لدعم المناعة والحيوية، علبة 30 قرص.</p>
             <div class="product-foot">
-              <span class="price">4,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">4,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p32','Doppelherz Aktiv A-Z',4000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -995,7 +1001,9 @@
             <h4>Doppelherz Aktiv Shiny Hair</h4>
             <p class="desc">فيتامينات لتقوية الشعر والأظافر وتحسين مظهر البشرة، علبة 30 كبسولة.</p>
             <div class="product-foot">
-              <span class="price">8,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">8,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p33','Doppelherz Aktiv Shiny',8000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1009,7 +1017,9 @@
             <h4>Haematinic Iron Strong</h4>
             <p class="desc">حديد + حمض الفوليك + زنك + فيتامين B12 لعلاج فقر الدم ونقص الحديد.</p>
             <div class="product-foot">
-              <span class="price">10,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">10,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p34','Haematinic Iron Strong',10000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1023,7 +1033,9 @@
             <h4>Memoria Syrup</h4>
             <p class="desc">شراب مكمل يدعم التركيز والذاكرة.</p>
             <div class="product-foot">
-              <span class="price">20,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">20,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p67','Memoria Syrup',20000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1037,7 +1049,9 @@
             <h4>Neurorubine Forte</h4>
             <p class="desc">فيتامينات B المركبة لدعم صحة الأعصاب.</p>
             <div class="product-foot">
-              <span class="price">3,500<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">3,500<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p68','Neurorubine Forte',3500)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1051,7 +1065,9 @@
             <h4>Osteocare Liquid</h4>
             <p class="desc">مكمل كالسيوم وفيتامين D لدعم صحة العظام.</p>
             <div class="product-foot">
-              <span class="price">12,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">12,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p70','Osteocare Liquid',12000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1065,7 +1081,9 @@
             <h4>OStrong</h4>
             <p class="desc">مكمل غذائي لدعم صحة العظام والمفاصل.</p>
             <div class="product-foot">
-              <span class="price">4,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">4,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p35','OStrong',4000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1079,7 +1097,9 @@
             <h4>Panthophil</h4>
             <p class="desc">مكمل فيتامين B5 لدعم صحة الجلد والشعر.</p>
             <div class="product-foot">
-              <span class="price">11,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">11,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p71','Panthophil',11000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1093,7 +1113,9 @@
             <h4>SiderAL Folic 30mg</h4>
             <p class="desc">مكمل حديد وحمض الفوليك لعلاج فقر الدم.</p>
             <div class="product-foot">
-              <span class="price">23,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">23,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p73','SiderAL Folic 30mg',23000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1107,7 +1129,9 @@
             <h4>Vitaced Vitamin C</h4>
             <p class="desc">مكمل فيتامين سي لدعم المناعة.</p>
             <div class="product-foot">
-              <span class="price">3,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">3,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p74','Vitaced Vitamin C',3000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1130,7 +1154,9 @@
             <h4>Eveline Whitening Hand Cream</h4>
             <p class="desc">كريم مبيض ومرطب لليدين.</p>
             <div class="product-foot">
-              <span class="price">7,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">7,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p80','Eveline Whitening Hand Cream',7000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1144,7 +1170,9 @@
             <h4>Minodil X Spray</h4>
             <p class="desc">سبراي مينوكسيديل لعلاج تساقط الشعر وتحفيز نموه.</p>
             <div class="product-foot">
-              <span class="price">10,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">10,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p75','Minodil X Spray',10000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1160,7 +1188,9 @@
             <h4>Minoxidil Plus 5% Shampoo</h4>
             <p class="desc">شامبو لعلاج تساقط الشعر وتحفيز نموه من جديد.</p>
             <div class="product-foot">
-              <span class="price">15,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">15,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p15','Minoxidil Plus 5% Shampoo',15000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1174,7 +1204,9 @@
             <h4>Sebamed Lip Defense</h4>
             <p class="desc">بلسم شفاه لعلاج الجفاف والتشقق.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p87','Sebamed Lip Defense',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1188,7 +1220,9 @@
             <h4>Sebamed Lip Defense Strawberry</h4>
             <p class="desc">بلسم شفاه بنكهة الفراولة للترطيب.</p>
             <div class="product-foot">
-              <span class="price">6,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">6,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p88','Sebamed Lip Defense Strawberry',6000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1202,7 +1236,9 @@
             <h4>Vaseline Lip Therapy Strawberry</h4>
             <p class="desc">بلسم شفاه فازلين بنكهة الفراولة.</p>
             <div class="product-foot">
-              <span class="price">2,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">2,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p91','Vaseline Lip Therapy Strawberry',2000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1223,7 +1259,9 @@
             <h4>Lacalut Aktiv</h4>
             <p class="desc">غسول فم لتنشيط اللثة وحماية شاملة.</p>
             <div class="product-foot">
-              <span class="price">8,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">8,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p28','Lacalut Aktiv',8000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1237,7 +1275,9 @@
             <h4>Lacalut Sensitive</h4>
             <p class="desc">غسول فم مخصص للأسنان الحساسة، يخفف الألم عند التعرض للحرارة والبرودة.</p>
             <div class="product-foot">
-              <span class="price">6,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">6,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p29','Lacalut Sensitive',6000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1251,7 +1291,9 @@
             <h4>Listerine Coolmint</h4>
             <p class="desc">غسول فم مطهر بنكهة النعناع، يحارب الجراثيم ويمنح نفسًا منعشًا طوال اليوم.</p>
             <div class="product-foot">
-              <span class="price">4,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">4,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p25','Listerine Coolmint',4000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1265,7 +1307,9 @@
             <h4>Parodontax</h4>
             <p class="desc">معجون أسنان لعلاج نزيف واحمرار اللثة.</p>
             <div class="product-foot">
-              <span class="price">13,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">13,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p85','Parodontax',13000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1285,7 +1329,9 @@
             <h4>Bepanthen Moisturizing Cream</h4>
             <p class="desc">كريم مرطب لطيف على بشرة الطفل الحساسة.</p>
             <div class="product-foot">
-              <span class="price">7,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">7,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p52','Bepanthen Baby Cream',7000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1299,7 +1345,9 @@
             <h4>Himalaya Refreshing Body Gel</h4>
             <p class="desc">جل استحمام منعش للجسم.</p>
             <div class="product-foot">
-              <span class="price">8,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">8,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p82','Himalaya Refreshing Body Gel',8000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1313,7 +1361,9 @@
             <h4>Johnson's Moisture Soft Cream</h4>
             <p class="desc">كريم مرطب ناعم للعناية اليومية بالجسم.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p95','Johnson Moisture Soft Cream',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1327,7 +1377,9 @@
             <h4>QV Cream for Dry Skin</h4>
             <p class="desc">كريم مرطب مكثف للبشرة الجافة جدًا.</p>
             <div class="product-foot">
-              <span class="price">14,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">14,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p64','QV Cream Dry Skin',14000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1341,7 +1393,9 @@
             <h4>Rexona for men</h4>
             <p class="desc">مزيل تعرق قوي للرجال بحماية طويلة الأمد ورائحة منعشة.</p>
             <div class="product-foot">
-              <span class="price">3,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">3,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p27','Rexona for men',3000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1355,7 +1409,9 @@
             <h4>Rexona for women</h4>
             <p class="desc">مزيل تعرق يدوم طويلاً بحماية 48 ساعة، مخصص للبشرة الحساسة.</p>
             <div class="product-foot">
-              <span class="price">3,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">3,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p26','Rexona for women',3000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1369,7 +1425,9 @@
             <h4>Sudocrem 400g</h4>
             <p class="desc">نفس تركيبة كريم الحفاض المضاد للالتهاب بحجم عائلي أكبر.</p>
             <div class="product-foot">
-              <span class="price">15,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">15,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p57','Sudocrem 400g',15000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1383,7 +1441,9 @@
             <h4>Sudocrem 60g</h4>
             <p class="desc">كريم مضاد للالتهاب يعالج طفح الحفاض وتهيج الجلد.</p>
             <div class="product-foot">
-              <span class="price">6,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">6,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p56','Sudocrem 60g',6000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1397,7 +1457,9 @@
             <h4>Vaseline Cocoa Radiant Lotion</h4>
             <p class="desc">لوشن مرطب للجسم بزبدة الكاكاو لبشرة ناعمة ومتوهجة.</p>
             <div class="product-foot">
-              <span class="price">6,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">6,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p48','Vaseline Cocoa Lotion',6000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1411,7 +1473,9 @@
             <h4>Vaseline Intensive Care Lotion</h4>
             <p class="desc">لوشن مرطب يومي للجسم لبشرة ناعمة طوال اليوم.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p49','Vaseline Intensive Care Lotion',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1425,7 +1489,9 @@
             <h4>Vaseline Rosy Lips</h4>
             <p class="desc">بلسم شفاه بلون وردي طبيعي وترطيب فوري.</p>
             <div class="product-foot">
-              <span class="price">3,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">3,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p50','Vaseline Rosy Lips',3000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1439,7 +1505,9 @@
             <h4>Dermalife</h4>
             <p class="desc">مكمل بالبيوتين والبروتين ومستخلص بذور العنب لصحة الشعر والأظافر والبشرة.</p>
             <div class="product-foot">
-              <span class="price">12,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">12,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p99','Dermalife',12000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1453,7 +1521,9 @@
             <h4>Ashwagandha</h4>
             <p class="desc">مكمل عشبي يساعد على تقليل التوتر ودعم الطاقة والحيوية.</p>
             <div class="product-foot">
-              <span class="price">38,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">38,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p100','Ashwagandha',38000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1467,7 +1537,9 @@
             <h4>Magnesium Glycinate 400mg</h4>
             <p class="desc">مغنيسيوم عالي الامتصاص لدعم استرخاء العضلات وجودة النوم.</p>
             <div class="product-foot">
-              <span class="price">35,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">35,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p101','Magnesium Glycinate 400mg',35000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1488,7 +1560,9 @@
             <h4>Ferplex</h4>
             <p class="desc">مكمل غذائي يحتوي على الحديد لعلاج ونقص الحديد وفقر الدم.</p>
             <div class="product-foot">
-              <span class="price">25,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">25,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p30','Ferplex',25000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1508,7 +1582,9 @@
             <h4>Accu-chek</h4>
             <p class="desc">جهاز لقياس نسبة السكر بالدم بدقة وسهولة بالمنزل.</p>
             <div class="product-foot">
-              <span class="price">14,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">14,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p31','Accu-chek',14000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1522,7 +1598,9 @@
             <h4>Mint Candy</h4>
             <p class="desc">حلوى نعناع منعشة.</p>
             <div class="product-foot">
-              <span class="price">1,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">1,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p83','Mint Candy',1000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1536,7 +1614,9 @@
             <h4>Carex</h4>
             <p class="desc">نكهات منوعة.</p>
             <div class="product-foot">
-              <span class="price">2,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">2,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p102','Carex',2000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1556,7 +1636,9 @@
             <h4>Anua Azelaic 10 + Hyaluron Serum</h4>
             <p class="desc">سيروم لتوحيد لون البشرة وتهدئة الاحمرار مع ترطيب عميق.</p>
             <div class="product-foot">
-              <span class="price">22,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">22,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p58','Anua Azelaic 10 Hyaluron',22000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1570,7 +1652,9 @@
             <h4>Anua Cleanser</h4>
             <p class="desc">غسول لطيف ينظف البشرة دون التسبب بجفافها.</p>
             <div class="product-foot">
-              <span class="price">16,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">16,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p60','Anua Cleanser',16000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1584,7 +1668,9 @@
             <h4>Anua Heartleaf 77% Toner</h4>
             <p class="desc">تونر مهدئ يقلل احمرار وتهيج البشرة الحساسة.</p>
             <div class="product-foot">
-              <span class="price">18,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">18,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p59','Anua Heartleaf Toner',18000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1598,7 +1684,9 @@
             <h4>Aquasoft Cream</h4>
             <p class="desc">كريم مرطب يومي مناسب لجميع أنواع البشرة.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p61','Aquasoft Cream',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1612,7 +1700,9 @@
             <h4>Aquasoft Max Intensive Cream</h4>
             <p class="desc">كريم مرطب مكثف للبشرة الجافة جدًا.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p76','Aquasoft Max Intensive Cream',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1626,7 +1716,9 @@
             <h4>Aquasoft Soap</h4>
             <p class="desc">صابون منظف لطيف يحافظ على ترطيب البشرة.</p>
             <div class="product-foot">
-              <span class="price">4,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">4,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p62','Aquasoft Soap',4000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1640,7 +1732,9 @@
             <h4>CeraVe Acne Control Cleanser</h4>
             <p class="desc">غسول منظف لبشرة حب الشباب، يقلل الدهون الزائدة واللمعان.</p>
             <div class="product-foot">
-              <span class="price">21,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">21,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p37','CeraVe Acne Control Cleanser',21000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1654,7 +1748,9 @@
             <h4>CeraVe Foaming Facial Cleanser</h4>
             <p class="desc">غسول رغوي منظف للبشرة الدهنية والمختلطة.</p>
             <div class="product-foot">
-              <span class="price">21,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">21,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p38','CeraVe Foaming Facial Cleanser',21000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1668,7 +1764,9 @@
             <h4>CeraVe Hydrating Facial Cleanser</h4>
             <p class="desc">غسول مرطب لطيف للبشرة الجافة والحساسة.</p>
             <div class="product-foot">
-              <span class="price">21,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">21,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p39','CeraVe Hydrating Facial Cleanser',21000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1682,7 +1780,9 @@
             <h4>Cetaphil Daily Facial Cleanser</h4>
             <p class="desc">غسول يومي لطيف مناسب لجميع أنواع البشرة.</p>
             <div class="product-foot">
-              <span class="price">9,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">9,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p40','Cetaphil Daily Facial Cleanser',9000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1696,7 +1796,9 @@
             <h4>Cetaphil Oily Skin Cleanser</h4>
             <p class="desc">غسول منظف مخصص للبشرة الدهنية.</p>
             <div class="product-foot">
-              <span class="price">9,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">9,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p77','Cetaphil Oily Skin Cleanser',9000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1710,7 +1812,9 @@
             <h4>Clean &amp; Clear Refreshing Gel Cleanser</h4>
             <p class="desc">جل منظف منعش يزيل الزيوت والشوائب.</p>
             <div class="product-foot">
-              <span class="price">4,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">4,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p78','Clean and Clear Gel Cleanser',4000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1724,7 +1828,9 @@
             <h4>Collagen Serum</h4>
             <p class="desc">سيروم كولاجين لشد ونضارة البشرة.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p79','Collagen Serum',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1738,7 +1844,9 @@
             <h4>Derma Roller</h4>
             <p class="desc">أداة عناية بالبشرة تحفّز تجدد الخلايا ونضارة الوجه.</p>
             <div class="product-foot">
-              <span class="price">12,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">12,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p63','Derma Roller',12000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1752,7 +1860,9 @@
             <h4>Fair &amp; Lovely Advanced Multi Vitamin</h4>
             <p class="desc">كريم فيتامينات متعدد لتفتيح وترطيب البشرة.</p>
             <div class="product-foot">
-              <span class="price">2,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">2,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p81','Fair and Lovely Multi Vitamin',2000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1766,7 +1876,9 @@
             <h4>La Roche-Posay Anthelios Sunscreen</h4>
             <p class="desc">واقي شمس عالي الحماية للوجه.</p>
             <div class="product-foot">
-              <span class="price">22,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">22,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p42','La Roche-Posay Sunscreen',22000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1780,7 +1892,9 @@
             <h4>La Roche-Posay Hydrating Gentle Cleanser</h4>
             <p class="desc">غسول مرطب لطيف للبشرة الحساسة.</p>
             <div class="product-foot">
-              <span class="price">20,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">20,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p41','La Roche-Posay Hydrating Cleanser',20000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1794,7 +1908,9 @@
             <h4>Sebamed Antibacterial Cleansing Foam</h4>
             <p class="desc">رغوة منظفة مضادة للبكتيريا للبشرة الحساسة.</p>
             <div class="product-foot">
-              <span class="price">15,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">15,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p86','Sebamed Antibacterial Cleansing Foam',15000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1808,7 +1924,9 @@
             <h4>Secret White Sunblock Cream SPF60</h4>
             <p class="desc">واقي شمس مع تفتيح خفيف للبشرة.</p>
             <div class="product-foot">
-              <span class="price">9,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">9,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p89','Secret White Sunblock SPF60',9000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1822,7 +1940,9 @@
             <h4>Simple Moisturizing Facial Wash</h4>
             <p class="desc">غسول منظف مرطب للبشرة الحساسة.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p43','Simple Moisturizing Facial Wash',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1836,7 +1956,9 @@
             <h4>Simple Purifying Gel Wash</h4>
             <p class="desc">جل منظف للبشرة المختلطة والدهنية.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p44','Simple Purifying Gel Wash',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1850,7 +1972,9 @@
             <h4>Sun Block Gel SPF60</h4>
             <p class="desc">جل واقي من الشمس حماية عالية وملمس خفيف.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p90','Sun Block Gel SPF60',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1864,7 +1988,9 @@
             <h4>Teen Derm</h4>
             <p class="desc">عناية متخصصة ببشرة المراهقين المعرضة لحب الشباب.</p>
             <div class="product-foot">
-              <span class="price">12,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">12,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p65','Teen Derm',12000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1878,7 +2004,9 @@
             <h4>The Ordinary AHA 30% + BHA 2% Peeling Solution</h4>
             <p class="desc">محلول تقشير كيميائي لتجديد نضارة البشرة.</p>
             <div class="product-foot">
-              <span class="price">25,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">25,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p45','The Ordinary AHA-BHA Peeling',25000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1892,7 +2020,9 @@
             <h4>The Ordinary Glycolic Acid 7% Toning Solution</h4>
             <p class="desc">تونر بحمض الجليكوليك لتفتيح وتحسين ملمس البشرة.</p>
             <div class="product-foot">
-              <span class="price">22,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">22,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p46','The Ordinary Glycolic Toner',22000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1906,7 +2036,9 @@
             <h4>The Ordinary Hyaluronic Acid 2% + B5</h4>
             <p class="desc">سيروم ترطيب عميق للبشرة.</p>
             <div class="product-foot">
-              <span class="price">20,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">20,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p47','The Ordinary Hyaluronic Acid',20000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1920,7 +2052,9 @@
             <h4>Vitamin E Skin Care Cream</h4>
             <p class="desc">كريم فيتامين E مرطب ومغذي للبشرة.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p92','Vitamin E Skin Care Cream',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1941,7 +2075,9 @@
             <h4>Aillin Baby Bottle</h4>
             <p class="desc">زجاجة رضاعة آمنة ومريحة للأطفال الرضّع.</p>
             <div class="product-foot">
-              <span class="price">2,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">2,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p51','Aillin Baby Bottle',2000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1955,7 +2091,9 @@
             <h4>Bepanthen Protective Baby Ointment</h4>
             <p class="desc">مرهم واقي يعالج ويمنع طفح الحفاض عند الأطفال.</p>
             <div class="product-foot">
-              <span class="price">5,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">5,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p53','Bepanthen Baby Ointment',5000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1969,7 +2107,9 @@
             <h4>Nunu Baby Shampoo 300ml</h4>
             <p class="desc">شامبو للأطفال لفروة الرأس الحساسة.</p>
             <div class="product-foot">
-              <span class="price">3,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">3,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p54','Nunu Baby Shampoo 300ml',3000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1983,7 +2123,9 @@
             <h4>Nunu Baby Shampoo 800ml</h4>
             <p class="desc">نفس تركيبة الشامبو اللطيف بحجم اقتصادي أكبر.</p>
             <div class="product-foot">
-              <span class="price">7,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">7,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p55','Nunu Baby Shampoo 800ml',7000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -1997,7 +2139,9 @@
             <h4>Pharmaceris Sunscreen SPF50</h4>
             <p class="desc">واقي شمس طبي بحماية عالية مناسب للبشرة الحساسة.</p>
             <div class="product-foot">
-              <span class="price">15,000<small> د.ع</small></span>
+              <div class="price-wrap">
+                <span class="price">15,000<small> د.ع</small></span>
+              </div>
               <button class="btn add-cart-btn btn-sm" onclick="addToCart(this,'p103','Pharmaceris Sunscreen SPF50',15000)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21.5 8H6"/></svg>
                 أضف للسلة
@@ -2039,7 +2183,7 @@
 </section>
 
 <!-- ===== contact ===== -->
-<section id="contact" style="background:var(--surface-alt); border-top:1px solid var(--border);">
+<section id="contact" class="section-alt">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">تواصل معنا</span>
@@ -2065,7 +2209,7 @@
             </table>
           </div>
         </div>
-        <a class="btn btn-primary" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/9647761355335?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.24c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.02.24-3.4-.7-2.87-1.14-4.72-4.05-4.86-4.24-.14-.19-1.16-1.55-1.16-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.03.64.5.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.3.29-.13.57.17.28.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.33 1.44.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.93.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
           راسلنا الآن
         </a>
@@ -2076,14 +2220,13 @@
           src="https://www.google.com/maps?q=33.229389,44.358889&z=16&output=embed"
           width="100%"
           height="180"
-          style="border:0; border-radius: inherit; display:block;"
           allowfullscreen=""
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
         </iframe>
         <div>
-          <h4 style="font-size:1rem;color:var(--ink);font-family:'IBM Plex Sans Arabic';font-weight:700;">موقعنا في بغداد</h4>
-          <p style="font-size:0.85rem;color:var(--ink-muted);margin-top:6px;">بغداد - كفاءات السيدية - مجاور اسواق الشجرة الطيبة — يتوفر موقف سيارات خاص للزبائن.</p>
+          <h4>موقعنا في بغداد</h4>
+          <p>بغداد - كفاءات السيدية - مجاور اسواق الشجرة الطيبة — يتوفر موقف سيارات خاص للزبائن.</p>
         </div>
       </div>
     </div>
@@ -2112,10 +2255,10 @@
 
 <!-- ===== cart drawer ===== -->
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-label="سلة الطلبات">
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة الطلبات" inert>
   <div class="cart-head">
     <h3>سلة طلباتك</h3>
-    <button class="cart-close" onclick="closeCart()" aria-label="إغلاق السلة">
+    <button class="cart-close" id="cartCloseBtn" onclick="closeCart()" aria-label="إغلاق السلة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
@@ -2142,23 +2285,30 @@
   var CART = {};
   var WA_NUMBER = "9647761355335";
 
+  var CART_KEY = "zk_cart";
+  var REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function currentTheme(){
+    return document.documentElement.getAttribute("data-theme")
+      || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+  function setThemeIcon(theme){
+    document.getElementById("themeIcon").innerHTML = theme === "dark"
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+      : '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/>';
+  }
   function applyTheme(theme){
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-    var icon = document.getElementById("themeIcon");
-    if(icon){
-      icon.innerHTML = theme === "dark"
-        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
-        : '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/>';
-    }
+    try{ localStorage.setItem("theme", theme); }catch(e){}
+    setThemeIcon(theme);
   }
   function toggleTheme(){
-    var current = document.documentElement.getAttribute("data-theme") || "light";
-    applyTheme(current === "dark" ? "light" : "dark");
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
   }
   (function(){
-    var saved = localStorage.getItem("theme");
-    if(saved){ applyTheme(saved); }
+    var saved = null;
+    try{ saved = localStorage.getItem("theme"); }catch(e){}
+    if(saved){ applyTheme(saved); } else { setThemeIcon(currentTheme()); }
   })();
 
   function formatNum(n){
@@ -2169,16 +2319,46 @@
     if(!CART[id]){ CART[id] = { name: name, price: price, qty: 0 }; }
     CART[id].qty += 1;
     renderCart();
-    openCart();
-    if(btnEl){
-      btnEl.classList.add("added");
-      var original = btnEl.innerHTML;
-      btnEl.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 6 9 17l-5-5\"/></svg> أُضيف";
-      setTimeout(function(){
-        btnEl.classList.remove("added");
-        btnEl.innerHTML = original;
-      }, 1100);
-    }
+    bumpCartCount();
+
+    if(!btnEl.dataset.label){ btnEl.dataset.label = btnEl.innerHTML; }
+    clearTimeout(btnEl._resetTimer);
+    btnEl.classList.add("added");
+    btnEl.textContent = "أُضيف ✓";
+    btnEl._resetTimer = setTimeout(function(){
+      btnEl.classList.remove("added");
+      btnEl.innerHTML = btnEl.dataset.label;
+    }, 2000);
+  }
+
+  function bumpCartCount(){
+    var countEl = document.getElementById("cartCount");
+    countEl.classList.remove("bump");
+    void countEl.offsetWidth;
+    countEl.classList.add("bump");
+  }
+
+  function saveCart(){
+    var data = {};
+    Object.keys(CART).forEach(function(id){ data[id] = CART[id].qty; });
+    try{ localStorage.setItem(CART_KEY, JSON.stringify(data)); }catch(e){}
+  }
+
+  function loadCart(){
+    var saved;
+    try{ saved = JSON.parse(localStorage.getItem(CART_KEY)); }catch(e){ return; }
+    if(!saved || typeof saved !== "object") return;
+    var catalog = {};
+    document.querySelectorAll(".add-cart-btn").forEach(function(btn){
+      var m = /addToCart\(this,'([^']+)','([^']+)',(\d+)\)/.exec(btn.getAttribute("onclick"));
+      if(m){ catalog[m[1]] = { name: m[2], price: Number(m[3]) }; }
+    });
+    Object.keys(saved).forEach(function(id){
+      var qty = parseInt(saved[id], 10);
+      if(catalog[id] && qty > 0){
+        CART[id] = { name: catalog[id].name, price: catalog[id].price, qty: qty };
+      }
+    });
   }
 
   function toggleMobileMenu(){
@@ -2206,9 +2386,8 @@
     "نهتم بصحتك كما تهتم أنت بها"
   ];
   var heroIndex = 0;
-  setInterval(function(){
+  if(!REDUCED_MOTION) setInterval(function(){
     var el = document.getElementById("heroTitle");
-    if(!el) return;
     el.classList.add("fade");
     setTimeout(function(){
       heroIndex = (heroIndex + 1) % heroPhrases.length;
@@ -2337,7 +2516,7 @@
               '<button onclick="changeQty(\'' + id + '\',1)" aria-label="زيادة الكمية">+</button>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">' +
+          '<div class="ci-side">' +
             '<button class="ci-remove" onclick="removeItem(\'' + id + '\')" aria-label="حذف المنتج">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>' +
             '</button>' +
@@ -2353,19 +2532,34 @@
     countEl.textContent = count;
     countEl.setAttribute("data-empty", count === 0 ? "true" : "false");
     document.getElementById("sendCartBtn").disabled = ids.length === 0;
+    saveCart();
   }
 
   function openCart(){
-    document.getElementById("cartDrawer").classList.add("open");
+    var drawer = document.getElementById("cartDrawer");
+    drawer.inert = false;
+    drawer.classList.add("open");
     document.getElementById("cartOverlay").classList.add("open");
     document.body.style.overflow = "hidden";
+    document.getElementById("cartCloseBtn").focus();
   }
 
   function closeCart(){
-    document.getElementById("cartDrawer").classList.remove("open");
+    var drawer = document.getElementById("cartDrawer");
+    if(!drawer.classList.contains("open")) return;
+    drawer.classList.remove("open");
+    drawer.inert = true;
     document.getElementById("cartOverlay").classList.remove("open");
     document.body.style.overflow = "";
+    document.getElementById("cartBtn").focus();
   }
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeCart(); }
+  });
+
+  loadCart();
+  renderCart();
 
   function sendCartToWhatsApp(){
     var ids = Object.keys(CART);
